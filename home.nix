@@ -57,122 +57,92 @@
   wayland.windowManager.hyprland = {
     enable = true;
 
-    settings = {
-      "$mod" = "SUPER";
-      "$terminal" = "foot";
-      "$menu" = "rofi -show drun";
+    # Hyprland 0.56 Lua config. hyprsplit is used as its Lua library, not the
+    # legacy plugin (the plugin refuses to load with a lua config).
+    configType = "lua";
 
-      "monitor" = [
-        "eDP-1,1920x1200@60.03,0x0,1.0"
-        "DP-4,2560x1440@59.95,1440x0,1.0,transform,1"
-        "DP-5,2560x1440@59.95,2880x765,1.0"
-        "DP-7,2560x1440@59.95,0x0,1.0,transform,1"
-      ];
+    extraLuaFiles = {
+      hyprsplit.content = builtins.readFile "${pkgs.hyprlandPlugins.hyprsplit}/share/hyprsplit/init.lua";
 
-      animations = {
-        enabled = true;
+      main = ''
+        local mod = "SUPER"
+        local terminal = "foot"
+        local menu = "rofi -show drun"
+        local hyprsplit = require("hyprsplit")
 
-        bezier = "myBezier, 0.05, 0.9, 0.1, 1.05";
+        hl.config({
+          animations = { enabled = true },
+          decoration = {
+            rounding = 6,
+            active_opacity = 1.0,
+            inactive_opacity = 0.8,
+            blur = { enabled = true, size = 3 },
+          },
+          dwindle = {
+            force_split = 2,
+            preserve_split = true,
+          },
+          input = {
+            follow_mouse = 1,
+            sensitivity = 0,
+            touchpad = {
+              natural_scroll = true,
+              disable_while_typing = true,
+            },
+          },
+        })
 
-        animation = [
-          "windows, 1, 3, myBezier"
-          "windowsOut, 1, 3, default, popin 80%"
-          "border, 1, 4, default"
-          "borderangle, 0, 8, default"
-          "fade, 1, 3, default"
-          "workspaces, 1, 4, default"
-        ];
-      };
+        hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
+        hl.animation({ leaf = "windows", enabled = true, speed = 1, times = 3, bezier = "myBezier" })
+        hl.animation({ leaf = "windowsOut", enabled = true, speed = 1, times = 3, bezier = "default", style = "popin 80%" })
+        hl.animation({ leaf = "border", enabled = true, speed = 1, times = 4, bezier = "default" })
+        hl.animation({ leaf = "borderangle", enabled = false, speed = 0, times = 8, bezier = "default" })
+        hl.animation({ leaf = "fade", enabled = true, speed = 1, times = 3, bezier = "default" })
+        hl.animation({ leaf = "workspaces", enabled = true, speed = 1, times = 4, bezier = "default" })
 
-      decoration = {
-        rounding = 6;
-        active_opacity = 1.0;
-        inactive_opacity = 0.8;
+        hl.monitor({ output = "eDP-1", mode = "1920x1200@60.03", position = "0x0", scale = 1.0 })
+        hl.monitor({ output = "DP-4", mode = "2560x1440@59.95", position = "1440x0", scale = 1.0, transform = 1 })
+        hl.monitor({ output = "DP-5", mode = "2560x1440@59.95", position = "2880x765", scale = 1.0 })
+        hl.monitor({ output = "DP-7", mode = "2560x1440@59.95", position = "0x0", scale = 1.0, transform = 1 })
 
-        blur = {
-          enabled = true;
-          size = 3;
-        };
+        hl.env("XDG_DATA_DIRS", "$HOME/.nix-profile/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share:/usr/share:/usr/local/share")
+        hl.env("XDG_SESSION_TYPE", "wayland")
+        hl.env("XCURSOR_SIZE", "18")
+        hl.env("HYPRCURSOR_SIZE", "18")
 
-        # shadow = {
-        #   enabled = true;
-        #   # color = rgb colors.base00;
-        # };
-      };
+        hl.device({ name = "pixart-usb-optical-mouse", sensitivity = -1 })
 
-      dwindle = {
-        force_split = 2;
-        preserve_split = true;
-      };
+        hl.bind(mod .. " + S", hl.dsp.exec_cmd("grimblast copy area"))
+        hl.bind(mod .. " + P", hl.dsp.exec_cmd(menu))
+        hl.bind(mod .. " + return", hl.dsp.exec_cmd(terminal))
+        hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
+        hl.bind(mod .. " + C", hl.dsp.window.close())
+        hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+        hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
-      env = [
-        "XDG_DATA_DIRS,$HOME/.nix-profile/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share:/usr/share:/usr/local/share"
-        "XDG_SESSION_TYPE,wayland"
-        "XCURSOR_SIZE,18"
-        "HYPRCURSOR_SIZE,18"
-      ];
+        hl.bind(mod .. " + H", hl.dsp.focus({ direction = "left" }))
+        hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
+        hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
+        hl.bind(mod .. " + L", hl.dsp.focus({ direction = "right" }))
+        hl.bind(mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+        hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 
-      input = {
-        follow_mouse = 1;
-        sensitivity = 0.0; # Set mouse sensitivity here
-        touchpad = {
-          natural_scroll = true;
-          disable_while_typing = true;
-        };
-      };
+        hl.bind(mod .. " + comma", hl.dsp.focus({ monitor = "-1" }))
+        hl.bind(mod .. " + period", hl.dsp.focus({ monitor = "+1" }))
+        hl.bind(mod .. " + SHIFT + comma", hl.dsp.window.move({ monitor = "-1" }))
+        hl.bind(mod .. " + SHIFT + period", hl.dsp.window.move({ monitor = "+1" }))
 
-      device = {
-        name = "pixart-usb-optical-mouse";
-        sensitivity = "-1";
-      };
+        -- hyprsplit: workspaces are split per monitor
+        for i = 1, 9 do
+          hl.bind(mod .. " + " .. i, hyprsplit.dsp.focus({ workspace = i }))
+          hl.bind(mod .. " + SHIFT + " .. i, hyprsplit.dsp.window.move({ workspace = i }))
+        end
 
-      bind = [
-        "$mod, S, exec, grimblast copy area"
-        "$mod, P, exec, $menu"
-        "$mod, return, exec, $terminal"
-        "$mod SHIFT, L, exec, hyprlock"
-
-        "$mod, C, killactive,"
-        "$mod, S, togglespecialworkspace, magic"
-        "$mod SHIFT, S, movetoworkspace, special:magic"
-
-        "$mod, H, movefocus, l"
-        "$mod, J, movefocus, d"
-        "$mod, K, movefocus, u"
-        "$mod, L, movefocus, r"
-        "$mod SHIFT, J, movewindow, d"
-        "$mod SHIFT, K, movewindow, u"
-
-        "$mod, comma, focusmonitor, -1"
-        "$mod, period, focusmonitor, +1"
-        "$mod SHIFT, comma, movewindow, mon:-1"
-        "$mod SHIFT, period, movewindow, mon:+1"
-      ]
-      ++ (
-        # workspaces
-        # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
-        builtins.concatLists (
-          builtins.genList (
-            i:
-            let
-              ws = i + 1;
-            in
-            [
-              "$mod, code:1${toString i}, workspace, ${toString ws}"
-              "$mod SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
-            ]
-          ) 9
-        )
-      );
-
-      bindm = [
-        # Bind mouse buttons to actions (e.g., move or resize windows)
-        "$mod, mouse:272, movewindow"
-        "$mod, mouse:273, resizewindow"
-      ];
+        hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+        hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+      '';
     };
   };
-
   services.wayle = {
     enable = true;
 
