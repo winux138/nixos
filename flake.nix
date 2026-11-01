@@ -13,6 +13,13 @@
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # hyprsplit's lua library (init.lua); the c++ plugin is deprecated and does not build
+    # against hyprland 0.56.
+    hyprsplit = {
+      url = "github:shezdy/hyprsplit";
+      flake = false;
+    };
   };
 
   outputs = {
@@ -34,7 +41,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "backup";
-          home-manager.extraSpecialArgs = {inherit (inputs) nvf;};
+          home-manager.extraSpecialArgs = {inherit (inputs) nvf hyprsplit;};
           home-manager.users.ju = import ./home.nix;
           home-manager.sharedModules = [
             inputs.nvf.homeManagerModules.default

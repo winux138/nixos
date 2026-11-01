@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  hyprsplit,
   ...
 }:
 {
@@ -62,7 +63,7 @@
     configType = "lua";
 
     extraLuaFiles = {
-      hyprsplit.content = builtins.readFile "${pkgs.hyprlandPlugins.hyprsplit}/share/hyprsplit/init.lua";
+      hyprsplit.content = builtins.readFile "${hyprsplit}/init.lua";
 
       main = ''
         local mod = "SUPER"
