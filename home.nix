@@ -158,8 +158,8 @@
               ws = i + 1;
             in
             [
-              "$mod, code:1${toString i}, split:workspace, ${toString ws}"
-              "$mod SHIFT, code:1${toString i}, split:movetoworkspace, ${toString ws}"
+              "$mod, code:1${toString i}, workspace, ${toString ws}"
+              "$mod SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
             ]
           ) 9
         )
@@ -173,57 +173,25 @@
     };
   };
 
-  services.wayle.enable = true;
-        # programs.hyprpanel = {
-        #   enable = true;
-        #   # Configure and theme almost all options from the GUI.
-        #   # See 'https://hyprpanel.com/configuration/settings.html'.
-        #   # Default: <same as gui>
-        #   settings = {
+  services.wayle = {
+    enable = true;
 
-        #     # Configure bar layouts for monitors.
-        #     # See 'https://hyprpanel.com/configuration/panel.html'.
-        #     # Default: null
-        #     layout = {
-        #       bar.layouts = {
-        #         "0" = {
-        #           left = [
-        #             "dashboard"
-        #             "workspaces"
-        #           ];
-        #           middle = [ "media" ];
-        #           right = [
-        #             "volume"
-        #             "battery"
-        #             "systray"
-        #             "notifications"
-        #           ];
-        #         };
-        #       };
-        #     };
+    settings = {
+      bar.layout = [
+        {
+          monitor = "*";
+          left = [ "hyprland-workspaces" ];
+          center = [ "clock" ];
+          right = [ "network" "bluetooth" "volume" "battery" "systray" "notifications" ];
+        }
+      ];
 
-        #     bar.launcher.autoDetectIcon = true;
-        #     # bar.workspaces.show_icons = true;
-
-        #     menus.clock = {
-        #       time = {
-        #         military = true;
-        #         hideSeconds = true;
-        #       };
-        #       weather.unit = "metric";
-        #     };
-
-        #     menus.dashboard.directories.enabled = false;
-        #     menus.dashboard.stats.enable_gpu = true;
-
-        #     theme.bar.transparent = true;
-
-        #     theme.font = {
-        #       name = "Iosevka Nerd Font";
-        #       size = "12px";
-        #     };
-        #   };
-        # };
+      modules.hyprland-workspaces = {
+        min-workspace-count = 9;
+        show-special = true;
+      };
+    };
+  };
 
   programs.neovim.defaultEditor = true;
   programs.nvf = {
