@@ -167,6 +167,15 @@
   services.upower.enable = true;
   services.safeeyes.enable = true;
 
+  # wayle's power module drives power-profiles-daemon over D-Bus.
+  services.power-profiles-daemon.enable = true;
+
+  # wayle's brightness module writes the sysfs backlight node directly, so it
+  # needs a writable node. Coldplug at boot re-applies this (systemd-udev-trigger).
+  services.udev.extraRules = lib.mkAfter ''
+    ACTION=="add", SUBSYSTEM=="backlight", RUN+="${pkgs.coreutils}/bin/chmod 0666 /sys/class/backlight/%k/brightness"
+  '';
+
   environment.pathsToLink = [
     "/share/applications"
     "/share/xdg-desktop-portal"

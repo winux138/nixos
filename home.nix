@@ -71,6 +71,9 @@
         local menu = "rofi -show drun"
         local hyprsplit = require("hyprsplit")
 
+        -- keep hyprsplit's per-monitor workspace count in sync with the binds below
+        hyprsplit.config({ num_workspaces = 9 })
+
         hl.config({
           animations = { enabled = true },
           decoration = {
@@ -153,14 +156,18 @@
           monitor = "*";
           left = [ "hyprland-workspaces" ];
           center = [ "clock" ];
-          right = [ "network" "bluetooth" "volume" "battery" "systray" "notifications" ];
+          right = [ "network" "bluetooth" "volume" "power" "brightness" "battery" "systray" "notifications" ];
         }
       ];
 
       modules.hyprland-workspaces = {
         min-workspace-count = 9;
         show-special = true;
+        # hyprsplit addresses workspaces per monitor, so label them 1..9 on every bar
+        numbering = "relative";
       };
+
+      modules.power.left-click = "dropdown:power";
     };
   };
 
