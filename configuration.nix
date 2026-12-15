@@ -294,6 +294,12 @@
     qt5.qtwayland
     qt6.qtwayland
 
+    # Graphics stacks for the Bevy game (Vulkan + Wayland client libs)
+    mesa
+    vulkan-loader
+    libxkbcommon
+    wayland
+
     # Development tools (system-wide)
     nixd
     alejandra
