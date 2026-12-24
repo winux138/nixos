@@ -14,6 +14,8 @@
 
   # User-specific packages
   home.packages = with pkgs; [
+    android-tools
+
     # Terminal applications
     kitty
     fastfetch
@@ -156,7 +158,16 @@
           monitor = "*";
           left = [ "hyprland-workspaces" ];
           center = [ "clock" ];
-          right = [ "network" "bluetooth" "volume" "power" "brightness" "battery" "systray" "notifications" ];
+          right = [
+            "network"
+            "bluetooth"
+            "volume"
+            "power"
+            "brightness"
+            "battery"
+            "systray"
+            "notifications"
+          ];
         }
       ];
 
@@ -257,15 +268,15 @@
 
         rust = {
           enable = true;
-                                        # crates.enable = true;
-                                        # lsp.opts = ''
-                                        #   ['rust-analyzer'] = {
-                                        #     cargo = {allFeature = true},
-                                        #     procMacro = {
-                                        #       enable = true,
-                                        #     },
-                                        #   },
-                                        # '';
+          # crates.enable = true;
+          # lsp.opts = ''
+          #   ['rust-analyzer'] = {
+          #     cargo = {allFeature = true},
+          #     procMacro = {
+          #       enable = true,
+          #     },
+          #   },
+          # '';
         };
         clang.enable = true;
         markdown.enable = true;
