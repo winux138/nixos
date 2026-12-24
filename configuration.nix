@@ -252,10 +252,10 @@
   # programs.steam.gamescopeSession.enable = true;
   # programs.gamemode.enable = true;
 
-  programs.virt-manager.enable = true;
-  users.groups.libvirtd.members = [ "ju" ];
-  virtualisation.libvirtd.enable = true;
-  virtualisation.spiceUSBRedirection.enable = true;
+  # programs.virt-manager.enable = true;
+  # users.groups.libvirtd.members = [ "ju" ];
+  # virtualisation.libvirtd.enable = true;
+  # virtualisation.spiceUSBRedirection.enable = true;
   # virtualisation.libvirtd.hooks.network = ''
   #   virsh net-autostart default
   # '';

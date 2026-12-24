@@ -38,13 +38,13 @@
     qimgv
     kdePackages.gwenview
 
-    texliveFull
+    # texliveFull
     # qemu_full
     # (pkgs.qemu_full.override {
     #   enableDocs = false;
     #   cephSupport = false;
     # })
-    virt-manager
+    # virt-manager
 
     # GUI Applications
     # ungoogled-chromium
