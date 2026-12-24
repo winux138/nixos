@@ -316,7 +316,6 @@
     # qutebrowser
     calibre
     # krita
-    kdePackages.wacomtablet
     opentabletdriver
   ];
 

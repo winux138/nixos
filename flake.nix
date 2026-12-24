@@ -35,7 +35,7 @@
       modules = [
         ./configuration.nix
         # inputs.home-manager.nixosModules.default
-        # inputs.nvf.homeManagerModules.default # <- this imports the home-manager module that provides the options
+        # inputs.nvf.homeModules.default # <- this imports the home-manager module that provides the options
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
@@ -44,7 +44,7 @@
           home-manager.extraSpecialArgs = {inherit (inputs) nvf hyprsplit;};
           home-manager.users.ju = import ./home.nix;
           home-manager.sharedModules = [
-            inputs.nvf.homeManagerModules.default
+            inputs.nvf.homeModules.default
           ];
         }
       ];

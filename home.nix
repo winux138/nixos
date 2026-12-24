@@ -307,7 +307,7 @@
   programs.git = {
     enable = true;
     lfs.enable = true;
-    extraConfig = {
+    settings = {
       branch.sort = "-committerdate";
       column.ui = "auto";
       commit.verbose = true;
